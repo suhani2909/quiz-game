@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Shortcuts Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      max-width: 650px;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #ffd700;
+    }
+    #question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    .option-btn {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #fff;
+      color: #333;
+      font-weight: bold;
+    }
+    .option-btn:hover {
+      background: #ffd700;
+      transform: scale(1.05);
+    }
+    #score {
+      font-size: 22px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .next-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6b6b;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .next-btn:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>💻 Computer Shortcuts Quiz</h1>
+    <p id="question"></p>
+    <div id="options"></div>
+    <p id="score"></p>
+    <button class="next-btn" onclick="nextQuestion()">Next ➡️</button>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        question: "What does Ctrl + C do?",
+        options: ["Copy", "Cut", "Paste", "Close Window"],
+        answer: "Copy"
+      },
+      {
+        question: "What is the shortcut for Paste?",
+        options: ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + P"],
+        answer: "Ctrl + V"
+      },
+      {
+        question: "Which shortcut opens Task Manager directly?",
+        options: ["Ctrl + Alt + Delete", "Ctrl + Shift + Esc", "Alt + Tab", "Win + R"],
+        answer: "Ctrl + Shift + Esc"
+      },
+      {
+        question: "Shortcut for Refresh on Windows?",
+        options: ["F2", "F5", "Ctrl + R", "Shift + R"],
+        answer: "F5"
+      },
+      {
+        question: "Which shortcut locks the computer?",
+        options: ["Win + L", "Ctrl + L", "Alt + L", "Shift + L"],
+        answer: "Win + L"
+      },
+      {
+        question: "Which shortcut minimizes all windows?",
+        options: ["Alt + Tab", "Ctrl + D", "Win + D", "Ctrl + Alt + M"],
+        answer: "Win + D"
+      },
+      {
+        question: "Which shortcut opens Run dialog box?",
+        options: ["Win + R", "Ctrl + R", "Alt + R", "Shift + R"],
+        answer: "Win + R"
+      },
+      {
+        question: "Which shortcut switches between open applications?",
+        options: ["Alt + Tab", "Ctrl + Tab", "Shift + Tab", "Win + Tab"],
+        answer: "Alt + Tab"
+      },
+      {
+        question: "What is the shortcut to Rename a selected file/folder?",
+        options: ["F2", "F5", "Ctrl + R", "Shift + F2"],
+        answer: "F2"
+      },
+      {
+        question: "Which shortcut permanently deletes a file (without Recycle Bin)?",
+        options: ["Delete", "Shift + Delete", "Ctrl + Delete", "Alt + Delete"],
+        answer: "Shift + Delete"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      document.getElementById("question").textContent = quiz[current].question;
+      let optionsHtml = "";
+      quiz[current].options.forEach(opt => {
+        optionsHtml += `<button class="option-btn" onclick="checkAnswer('${opt}')">${opt}</button>`;
+      });
+      document.getElementById("options").innerHTML = optionsHtml;
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quiz[current].answer) {
+        score++;
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Wrong! Correct Answer: " + quiz[current].answer);
+      }
+      document.getElementById("score").textContent = "Score: " + score;
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quiz.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("question").textContent = "🎉 Quiz Finished!";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("score").textContent = "Final Score: " + score + "/" + quiz.length;
+        document.querySelector(".next-btn").style.display = "none";
+      }
+    }
+
+    // Start quiz
+    loadQuestion();
+  </script>
+</body>
+</html>
